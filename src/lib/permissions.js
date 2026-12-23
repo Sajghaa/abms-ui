@@ -6,6 +6,7 @@ export const PERMISSIONS = {
     "boutique.products.view",
     "boutique.inventory.view",
     "boutique.sales",
+    "boutique.purchases",
     "boutique.customers",
     "boutique.suppliers",
     "boutique.payments",
