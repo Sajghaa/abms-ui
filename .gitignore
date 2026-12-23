@@ -34,3 +34,4 @@ npm-debug.log*
 
 # Verify node_modules and .next are ignored
 git status
+tsconfig.json
