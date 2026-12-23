@@ -32,75 +32,71 @@ import { cn } from "@/lib/utils"
 import { useAuthStore } from "@/lib/store"
 import { can } from "@/lib/permissions"
 import { Button } from "@/components/ui/button"
+import { useTranslation } from "@/lib/use-translation"
 
 const NAV_SECTIONS = [
   {
-    label: "Overview",
+    labelKey: "nav.overview",
     items: [
-      {
-        label: "Dashboard",
-        href: "/dashboard",
-        icon: LayoutDashboard,
-        permission: "dashboard",
-      },
+      { labelKey: "nav.dashboard", href: "/dashboard", icon: LayoutDashboard, permission: "dashboard" },
     ],
   },
   {
-    label: "Boutique",
+    labelKey: "nav.boutique",
     items: [
-      { label: "Overview", href: "/boutique", icon: Store, permission: "boutique.overview" },
-      { label: "Products", href: "/boutique/products", icon: Package, permission: "boutique.products.view" },
-      { label: "Inventory", href: "/boutique/inventory", icon: Boxes, permission: "boutique.inventory.view" },
-      { label: "Sales", href: "/boutique/sales", icon: Receipt, permission: "boutique.sales" },
-      { label: "Purchases", href: "/boutique/purchases", icon: Truck, permission: "boutique.purchases" },
-      { label: "Customers", href: "/boutique/customers", icon: Users, permission: "boutique.customers" },
-      { label: "Suppliers", href: "/boutique/suppliers", icon: Truck, permission: "boutique.suppliers" },
-      { label: "Payments", href: "/boutique/payments", icon: CreditCard, permission: "boutique.payments" },
+      { labelKey: "nav.overview", href: "/boutique", icon: Store, permission: "boutique.overview" },
+      { labelKey: "nav.products", href: "/boutique/products", icon: Package, permission: "boutique.products.view" },
+      { labelKey: "nav.inventory", href: "/boutique/inventory", icon: Boxes, permission: "boutique.inventory.view" },
+      { labelKey: "nav.sales", href: "/boutique/sales", icon: Receipt, permission: "boutique.sales" },
+      { labelKey: "nav.purchases", href: "/boutique/purchases", icon: Truck, permission: "boutique.purchases" },
+      { labelKey: "nav.customers", href: "/boutique/customers", icon: Users, permission: "boutique.customers" },
+      { labelKey: "nav.suppliers", href: "/boutique/suppliers", icon: Truck, permission: "boutique.suppliers" },
+      { labelKey: "nav.payments", href: "/boutique/payments", icon: CreditCard, permission: "boutique.payments" },
     ],
   },
   {
-    label: "Farm",
+    labelKey: "nav.farm",
     items: [
-      { label: "Overview", href: "/farm", icon: Sprout, permission: "farm.overview" },
-      { label: "Hen Groups", href: "/farm/hens", icon: Bird, permission: "farm.hens" },
-      { label: "Pig Groups", href: "/farm/pig-groups", icon: PiggyBank, permission: "farm.pigs" },
-      { label: "Individual Pigs", href: "/farm/pigs", icon: PiggyBank, permission: "farm.pigs" },
-      { label: "Health Records", href: "/farm/health", icon: HeartPulse, permission: "farm.health" },
-      { label: "Breeding & Pregnancy", href: "/farm/breeding", icon: Baby, permission: "farm.breeding" },
-      { label: "Egg Production", href: "/farm/eggs", icon: Egg, permission: "farm.eggs.view" },
-      { label: "Feed Management", href: "/farm/feed", icon: Wheat, permission: "farm.feed" },
-      { label: "Farm Sales", href: "/farm/sales", icon: Receipt, permission: "farm.sales" },
-      { label: "Transfers", href: "/farm/transfers", icon: ArrowLeftRight, permission: "farm.transfers.workflow" },
+      { labelKey: "nav.overview", href: "/farm", icon: Sprout, permission: "farm.overview" },
+      { labelKey: "nav.henGroups", href: "/farm/hens", icon: Bird, permission: "farm.hens" },
+      { labelKey: "nav.pigGroups", href: "/farm/pig-groups", icon: PiggyBank, permission: "farm.pigs" },
+      { labelKey: "nav.individualPigs", href: "/farm/pigs", icon: PiggyBank, permission: "farm.pigs" },
+      { labelKey: "nav.healthRecords", href: "/farm/health", icon: HeartPulse, permission: "farm.health" },
+      { labelKey: "nav.breeding", href: "/farm/breeding", icon: Baby, permission: "farm.breeding" },
+      { labelKey: "nav.eggs", href: "/farm/eggs", icon: Egg, permission: "farm.eggs.view" },
+      { labelKey: "nav.feed", href: "/farm/feed", icon: Wheat, permission: "farm.feed" },
+      { labelKey: "nav.farmSales", href: "/farm/sales", icon: Receipt, permission: "farm.sales" },
+      { labelKey: "nav.transfers", href: "/farm/transfers", icon: ArrowLeftRight, permission: "farm.transfers.workflow" },
     ],
   },
   {
-    label: "Financial Management",
+    labelKey: "nav.finance",
     items: [
-      { label: "Boutique Expenses", href: "/finance/boutique-expenses", icon: Wallet, permission: "boutique.expenses.record" },
-      { label: "Farm Expenses", href: "/finance/farm-expenses", icon: Wallet, permission: "finance.expenses.farm" },
-      { label: "Revenue", href: "/finance/revenue", icon: TrendingUp, permission: "finance.revenue" },
-      { label: "Profit & Loss", href: "/finance/pnl", icon: TrendingUp, permission: "finance.pnl" },
-      { label: "Cash Flow", href: "/finance/cashflow", icon: TrendingUp, permission: "finance.cashflow" },
-      { label: "Debts", href: "/finance/debts", icon: CreditCard, permission: "finance.debts" },
+      { labelKey: "nav.boutiqueExpenses", href: "/finance/boutique-expenses", icon: Wallet, permission: "boutique.expenses.record" },
+      { labelKey: "nav.farmExpenses", href: "/finance/farm-expenses", icon: Wallet, permission: "finance.expenses.farm" },
+      { labelKey: "nav.revenue", href: "/finance/revenue", icon: TrendingUp, permission: "finance.revenue" },
+      { labelKey: "nav.pnl", href: "/finance/pnl", icon: TrendingUp, permission: "finance.pnl" },
+      { labelKey: "nav.cashflow", href: "/finance/cashflow", icon: TrendingUp, permission: "finance.cashflow" },
+      { labelKey: "nav.debts", href: "/finance/debts", icon: CreditCard, permission: "finance.debts" },
     ],
   },
   {
-    label: "Reports",
+    labelKey: "nav.reports",
     items: [
-      { label: "Sales Reports", href: "/reports/sales", icon: FileBarChart, permission: "reports.view" },
-      { label: "Inventory Reports", href: "/reports/inventory", icon: FileBarChart, permission: "reports.view" },
-      { label: "Livestock Reports", href: "/reports/livestock", icon: FileBarChart, permission: "reports.view" },
-      { label: "Egg Production Reports", href: "/reports/eggs", icon: FileBarChart, permission: "reports.view" },
-      { label: "Financial Reports", href: "/reports/financial", icon: FileBarChart, permission: "reports.view" },
+      { labelKey: "nav.salesReports", href: "/reports/sales", icon: FileBarChart, permission: "reports.view" },
+      { labelKey: "nav.inventoryReports", href: "/reports/inventory", icon: FileBarChart, permission: "reports.view" },
+      { labelKey: "nav.livestockReports", href: "/reports/livestock", icon: FileBarChart, permission: "reports.view" },
+      { labelKey: "nav.eggReports", href: "/reports/eggs", icon: FileBarChart, permission: "reports.view" },
+      { labelKey: "nav.financialReports", href: "/reports/financial", icon: FileBarChart, permission: "reports.view" },
     ],
   },
   {
-    label: "Settings & Administration",
+    labelKey: "nav.settings",
     items: [
-      { label: "Users", href: "/settings/users", icon: Users, permission: "settings.users" },
-      { label: "Roles & Permissions", href: "/settings/roles", icon: Shield, permission: "settings.roles" },
-      { label: "Business Settings", href: "/settings/business", icon: Settings, permission: "settings.business" },
-      { label: "Audit History", href: "/settings/audit", icon: History, permission: "settings.audit" },
+      { labelKey: "nav.users", href: "/settings/users", icon: Users, permission: "settings.users" },
+      { labelKey: "nav.roles", href: "/settings/roles", icon: Shield, permission: "settings.roles" },
+      { labelKey: "nav.businessSettings", href: "/settings/business", icon: Settings, permission: "settings.business" },
+      { labelKey: "nav.audit", href: "/settings/audit", icon: History, permission: "settings.audit" },
     ],
   },
 ]
@@ -108,6 +104,7 @@ const NAV_SECTIONS = [
 export function AppSidebar() {
   const pathname = usePathname()
   const { user, sidebarCollapsed, toggleSidebar } = useAuthStore()
+  const { t } = useTranslation()
   const role = user?.role || "BOUTIQUE_EMPLOYEE"
 
   return (
@@ -151,11 +148,7 @@ export function AppSidebar() {
 
           return (
             <div key={section.label}>
-              {!sidebarCollapsed && (
-                <p className="px-3 pb-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                  {section.label}
-                </p>
-              )}
+{!sidebarCollapsed && <span className="truncate">{t(item.labelKey)}</span>}
               <div className="space-y-0.5">
                 {visibleItems.map((item) => {
                   const Icon = item.icon
@@ -190,7 +183,7 @@ export function AppSidebar() {
           <div className="rounded-md bg-muted/60 px-3 py-2 text-xs">
             <p className="font-medium">{user?.name}</p>
             <p className="text-muted-foreground">
-              {role === "OWNER" ? "Business Owner" : "Boutique Employee"}
+              {role === "OWNER" ? t("role.owner") : t("role.employee")}
             </p>
           </div>
         )}
