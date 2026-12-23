@@ -1,4 +1,3 @@
-// src/app/login/page.jsx
 "use client"
 
 import { useState, useEffect } from "react"
@@ -10,6 +9,7 @@ import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { useAuthStore } from "@/lib/store"
+import { LanguageSwitcher } from "@/components/layout/language-switcher"
 
 export default function LoginPage() {
   const router = useRouter()
