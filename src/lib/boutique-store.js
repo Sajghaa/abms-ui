@@ -1,4 +1,3 @@
-// src/lib/boutique-store.js
 "use client"
 
 import { create } from "zustand"
@@ -8,7 +7,10 @@ import {
   seedCustomers,
   seedSales,
   seedStockMovements,
+  seedSuppliers,
+  seedPurchases,
 } from "@/lib/mock-data"
+import { useFinanceStore } from "@/lib/finance-store"
 
 function nextRef(prefix, list, pad = 4) {
   const nums = list
@@ -26,6 +28,8 @@ export const useBoutiqueStore = create(
       sales: seedSales,
       stockMovements: seedStockMovements,
       payments: [],
+      suppliers: seedSuppliers,
+      purchases: seedPurchases,
 
       // FR-021..FR-032, BR-001, BR-002, BR-005
       createSale: ({ items, customerId, cash, mobileMoney, credit, recordedBy }) => {
@@ -120,7 +124,6 @@ export const useBoutiqueStore = create(
         return sale
       },
 
-      // FR-017, BR-003
       adjustStock: ({ productId, delta, reason, recordedBy }) => {
         const state = get()
         if (!reason || reason.trim().length < 3) {
@@ -158,7 +161,6 @@ export const useBoutiqueStore = create(
         return movement
       },
 
-      // FR-037, FR-038, BR-006
       recordCustomerPayment: ({ customerId, amount, method, recordedBy }) => {
         const state = get()
         const customer = state.customers.find((c) => c.id === customerId)
@@ -193,7 +195,6 @@ export const useBoutiqueStore = create(
         return payment
       },
 
-      // FR-033, FR-034
       addCustomer: ({ name, phone }) => {
         const state = get()
         const customer = {
@@ -206,6 +207,146 @@ export const useBoutiqueStore = create(
         }
         set({ customers: [customer, ...state.customers] })
         return customer
+      },
+
+      addSupplier: ({ name, contactPerson, phone, email, category, address }) => {
+        if (!name?.trim()) throw new Error("Supplier name is required.")
+        const state = get()
+        if (
+          state.suppliers.some(
+            (s) => s.name.toLowerCase() === name.trim().toLowerCase()
+          )
+        ) {
+          throw new Error("Supplier already exists.")
+        }
+        const supplier = {
+          id: crypto.randomUUID(),
+          name: name.trim(),
+          contactPerson: contactPerson?.trim() || "",
+          phone: phone?.trim() || "",
+          email: email?.trim() || "",
+          category: category || "General",
+          address: address?.trim() || "",
+          createdAt: new Date().toISOString(),
+        }
+        set({ suppliers: [supplier, ...state.suppliers] })
+        return supplier
+      },
+
+      createPurchase: ({
+        supplierId,
+        supplierName,
+        items,
+        paidAmount,
+        paymentMethod,
+        date,
+        notes,
+        recordedBy,
+      }) => {
+        const state = get()
+        if (!items || items.length === 0) {
+          throw new Error("A purchase must contain at least one item.")
+        }
+
+        const supplier =
+          state.suppliers.find((s) => s.id === supplierId) ||
+          (supplierName ? { id: null, name: supplierName } : null)
+        if (!supplier) throw new Error("Select a supplier.")
+
+        for (const item of items) {
+          if (!item.productId) throw new Error("Every line must have a product.")
+          const qty = Number(item.quantity)
+          const price = Number(item.unitPrice)
+          if (!qty || qty <= 0) throw new Error("Quantity must be positive.")
+          if (!price || price <= 0) throw new Error("Unit purchase price must be positive.")
+        }
+
+        const total = items.reduce(
+          (s, i) => s + Number(i.quantity) * Number(i.unitPrice),
+          0
+        )
+        const paid = Number(paidAmount || 0)
+        if (paid < 0 || paid > total) {
+          throw new Error("Paid amount cannot exceed the purchase total.")
+        }
+        const balance = total - paid
+
+        const reference = nextRef("PUR", state.purchases)
+        const purchaseDate = date || new Date().toISOString().slice(0, 10)
+        const status =
+          balance <= 0 ? "Paid" : paid > 0 ? "Partially Paid" : "Unpaid"
+
+        const purchaseItems = items.map((i) => ({
+          productId: i.productId,
+          name: i.name,
+          quantity: Number(i.quantity),
+          unitPrice: Number(i.unitPrice),
+          subtotal: Number(i.quantity) * Number(i.unitPrice),
+        }))
+
+        const purchase = {
+          id: crypto.randomUUID(),
+          reference,
+          supplierId: supplier.id,
+          supplierName: supplier.name,
+          date: purchaseDate,
+          items: purchaseItems,
+          total,
+          paidAmount: paid,
+          balance,
+          paymentMethod: paymentMethod || "cash",
+          status,
+          notes: notes || "",
+          recordedBy,
+          createdAt: new Date().toISOString(),
+        }
+
+        const updatedProducts = state.products.map((p) => {
+          const line = purchaseItems.find((i) => i.productId === p.id)
+          if (!line) return p
+          return { ...p, stock: p.stock + line.quantity }
+        })
+
+        const newMovements = purchaseItems.map((i) => ({
+          id: crypto.randomUUID(),
+          productId: i.productId,
+          productName: i.name,
+          type: "purchase",
+          quantity: i.quantity,
+          reason: `Purchase ${reference} from ${supplier.name}`,
+          reference,
+          recordedBy,
+          createdAt: purchase.createdAt,
+        }))
+
+        if (balance > 0) {
+          useFinanceStore.getState().addSupplierPayable({
+            supplierName: supplier.name,
+            description: `Purchase ${reference}`,
+            amount: total,
+            paidAmount: paid,
+            dueDate: "",
+            sourceReference: reference,
+          })
+        } else if (paid > 0) {
+
+          useFinanceStore.getState().addSupplierPayable({
+            supplierName: supplier.name,
+            description: `Purchase ${reference}`,
+            amount: total,
+            paidAmount: paid,
+            dueDate: "",
+            sourceReference: reference,
+          })
+        }
+
+        set({
+          purchases: [purchase, ...state.purchases],
+          products: updatedProducts,
+          stockMovements: [...newMovements, ...state.stockMovements],
+        })
+
+        return purchase
       },
 
       // FR-007..FR-012
@@ -226,6 +367,19 @@ export const useBoutiqueStore = create(
         return product
       },
     }),
-    { name: "abms-boutique" }
+        {
+      name: "abms-boutique",
+      merge: (persisted, current) => ({
+        ...current,
+        ...persisted,
+        products: persisted?.products ?? current.products,
+        customers: persisted?.customers ?? current.customers,
+        sales: persisted?.sales ?? current.sales,
+        stockMovements: persisted?.stockMovements ?? current.stockMovements,
+        payments: persisted?.payments ?? current.payments,
+        suppliers: persisted?.suppliers ?? current.suppliers,
+        purchases: persisted?.purchases ?? current.purchases,
+      }),
+    }
   )
 )
