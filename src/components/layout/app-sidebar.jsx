@@ -76,7 +76,7 @@ const NAV_SECTIONS = [
   {
     label: "Financial Management",
     items: [
-      { label: "Boutique Expenses", href: "/finance/boutique-expenses", icon: Wallet, permission: "finance.expenses.boutique" },
+      { label: "Boutique Expenses", href: "/finance/boutique-expenses", icon: Wallet, permission: "boutique.expenses.record" },
       { label: "Farm Expenses", href: "/finance/farm-expenses", icon: Wallet, permission: "finance.expenses.farm" },
       { label: "Revenue", href: "/finance/revenue", icon: TrendingUp, permission: "finance.revenue" },
       { label: "Profit & Loss", href: "/finance/pnl", icon: TrendingUp, permission: "finance.pnl" },
