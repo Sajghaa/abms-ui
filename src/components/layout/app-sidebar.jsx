@@ -146,34 +146,43 @@ export function AppSidebar() {
           )
           if (visibleItems.length === 0) return null
 
-          return (
-            <div key={section.label}>
-{!sidebarCollapsed && <span className="truncate">{t(item.labelKey)}</span>}
-              <div className="space-y-0.5">
-                {visibleItems.map((item) => {
-                  const Icon = item.icon
-                  const active = pathname === item.href || pathname.startsWith(item.href + "/")
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      title={sidebarCollapsed ? item.label : undefined}
-                      className={cn(
-                        "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                        active
-                          ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                          : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
-                        sidebarCollapsed && "justify-center px-2"
-                      )}
-                    >
-                      <Icon className="h-4 w-4 shrink-0" />
-                      {!sidebarCollapsed && <span className="truncate">{item.label}</span>}
-                    </Link>
-                  )
-                })}
-              </div>
-            </div>
-          )
+     return (
+        <div key={section.labelKey}>
+          {!sidebarCollapsed && (
+            <p className="px-3 pb-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              {t(section.labelKey)}
+            </p>
+          )}
+      
+          <div className="space-y-0.5">
+            {visibleItems.map((item) => {
+              const Icon = item.icon
+              const active =
+                pathname === item.href || pathname.startsWith(item.href + "/")
+            
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  title={sidebarCollapsed ? t(item.labelKey) : undefined}
+                  className={cn(
+                    "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                    active
+                      ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                      : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
+                    sidebarCollapsed && "justify-center px-2"
+                  )}
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  {!sidebarCollapsed && (
+                    <span className="truncate">{t(item.labelKey)}</span>
+                  )}
+                </Link>
+              )
+      })}
+    </div>
+  </div>
+)
         })}
       </nav>
 
