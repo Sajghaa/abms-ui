@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { DateRangeFilter } from "@/components/finance/date-range-filter"
+import { DateRangeFilter } from "@/app/(dashboard)/finance/date-range-filter"
 import { useOperationsStore, getBatchBreakdown, getBatchRemaining } from "@/lib/operations-store"
 import { withinRange } from "@/lib/finance-calc"
 import { exportToCSV } from "@/lib/export-csv"
