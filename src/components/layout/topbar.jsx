@@ -16,11 +16,14 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { useAuthStore } from "@/lib/store"
+import { LanguageSwitcher } from "@/components/layout/language-switcher"
+import { useTranslation } from "@/lib/use-translation"
 
 export function Topbar({ title, subtitle }) {
   const router = useRouter()
   const { theme, setTheme } = useTheme()
   const { user, logout, switchRole } = useAuthStore()
+  const { t } = useTranslation()
 
   const initials = user?.name
     ?.split(" ")
@@ -36,9 +39,9 @@ export function Topbar({ title, subtitle }) {
       </div>
 
       <div className="flex items-center gap-2">
-        <Badge variant="outline" className="hidden sm:inline-flex">
-          {user?.role === "OWNER" ? "Owner View" : "Employee View"}
-        </Badge>
+      <Badge variant="outline" className="hidden sm:inline-flex">
+        {user?.role === "OWNER" ? t("topbar.ownerView") : t("topbar.employeeView")}
+      </Badge>
 
         <Button
           variant="outline"
@@ -47,9 +50,9 @@ export function Topbar({ title, subtitle }) {
           title="Demo: switch between Owner and Employee"
         >
           <Repeat className="mr-1.5 h-3.5 w-3.5" />
-          Switch Role
+         {t("topbar.switchRole")}
         </Button>
-
+        <LanguageSwitcher compact />
         <Button
           variant="ghost"
           size="icon"
@@ -80,7 +83,7 @@ export function Topbar({ title, subtitle }) {
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={switchRole}>
               <Repeat className="mr-2 h-4 w-4" />
-              Switch Role
+              {t("topbar.switchRole")}
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => {
@@ -89,7 +92,7 @@ export function Topbar({ title, subtitle }) {
               }}
             >
               <LogOut className="mr-2 h-4 w-4" />
-              Log out
+              {t("topbar.logout")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
