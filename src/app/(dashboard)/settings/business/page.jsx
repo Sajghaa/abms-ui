@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Settings, Plus, Info } from "lucide-react"
+import { Settings, Plus, Info, Globe } from "lucide-react"
 import { toast } from "sonner"
 import { Topbar } from "@/components/layout/topbar"
 import { AuthGate } from "@/components/layout/auth-gate"
@@ -13,6 +13,8 @@ import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useAdminStore } from "@/lib/admin-store"
 import { useAuthStore } from "@/lib/store"
+import { LanguageSwitcher } from "@/components/layout/language-switcher"
+import { useTranslation } from "@/lib/use-translation"
 
 export default function BusinessSettingsPage() {
   return (
@@ -28,6 +30,7 @@ function BusinessSettingsContent() {
   const [newCat, setNewCat] = useState("")
   const [busName, setBusName] = useState(settings.businessName)
   const [location, setLocation] = useState(settings.locationName)
+  const { t } = useTranslation()
 
   function handleSaveBasic() {
     updateSettings({ businessName: busName.trim(), locationName: location.trim() })
@@ -78,6 +81,24 @@ function BusinessSettingsContent() {
             <Button onClick={handleSaveBasic} disabled={!busName.trim()}>Save profile</Button>
           </CardContent>
         </Card>
+
+        <Card>
+  <CardHeader>
+    <CardTitle className="flex items-center gap-2">
+      <Globe className="h-4 w-4" /> {t("settings.languageTitle")}
+    </CardTitle>
+    <CardDescription>{t("settings.languageDesc")}</CardDescription>
+  </CardHeader>
+  <CardContent className="space-y-3 max-w-lg">
+    <div className="space-y-2">
+      <Label>{t("settings.languageLabel")}</Label>
+      <LanguageSwitcher />
+    </div>
+    <div className="rounded-lg bg-muted/50 p-3 text-xs text-muted-foreground">
+      {t("settings.languageNote")}
+    </div>
+  </CardContent>
+</Card>
 
         <Card>
           <CardHeader>
