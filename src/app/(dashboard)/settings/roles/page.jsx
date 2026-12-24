@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { ShieldCheck, Store, Shield } from "lucide-react"
 import { Topbar } from "@/components/layout/topbar"
@@ -33,8 +33,8 @@ export default function RolesPage() {
   return (
     <AuthGate permission="settings.roles">
       <div className="flex flex-1 flex-col overflow-hidden">
-        <Topbar title="Roles & Permissions" subtitle="SRS §3.3 permission matrix — enforced in UI and backend" />
-        <main className="flex-1 overflow-y-auto p-6 space-y-6">
+        <Topbar title="Roles & Permissions" subtitle="SRS Â§3.3 permission matrix â€” enforced in UI and backend" />
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
           <div className="grid gap-4 md:grid-cols-2">
             <Card>
               <CardHeader>
@@ -65,7 +65,7 @@ export default function RolesPage() {
               <CardTitle className="flex items-center gap-2">
                 <Shield className="h-4 w-4" /> Permission Matrix
               </CardTitle>
-              <CardDescription>FR-002 · FR-003 · BR-018</CardDescription>
+              <CardDescription>FR-002 Â· FR-003 Â· BR-018</CardDescription>
             </CardHeader>
             <CardContent>
               <Table>
