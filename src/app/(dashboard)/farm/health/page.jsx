@@ -1,4 +1,4 @@
-// src/app/(dashboard)/farm/health/page.jsx
+﻿// src/app/(dashboard)/farm/health/page.jsx
 "use client"
 
 import Link from "next/link"
@@ -25,13 +25,13 @@ function HealthRecordsContent() {
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       <Topbar title="Health Records" subtitle="Pig health incidents and treatments" />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <HeartPulse className="h-4 w-4 text-amber-500" /> Farm Health Log
             </CardTitle>
-            <CardDescription>FR-075 – FR-079</CardDescription>
+            <CardDescription>FR-075 â€“ FR-079</CardDescription>
           </CardHeader>
           <CardContent>
             {healthRecords.length === 0 ? (
@@ -44,9 +44,9 @@ function HealthRecordsContent() {
                   <div key={r.id} className="rounded-lg border p-4 text-sm space-y-2">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <p className="font-medium">{r.pigTag} · {r.symptoms}</p>
+                        <p className="font-medium">{r.pigTag} Â· {r.symptoms}</p>
                         <p className="text-xs text-muted-foreground">
-                          {r.date} · Recorded by {r.recordedBy || "—"}
+                          {r.date} Â· Recorded by {r.recordedBy || "â€”"}
                         </p>
                       </div>
                       <Badge variant="secondary">{r.recoveryStatus}</Badge>
