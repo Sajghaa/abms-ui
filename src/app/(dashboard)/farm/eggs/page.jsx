@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import {
@@ -106,7 +106,7 @@ function EggProductionContent() {
         recordedBy: user?.name || "Unknown",
       })
       toast.success("Egg production recorded", {
-        description: `${batch.reference} · ${batch.quantity} tray(s)`,
+        description: `${batch.reference} Â· ${batch.quantity} tray(s)`,
       })
       setCollectionForm({ henGroupId: "", date: "", quantity: "", costPerTray: "3200" })
       setCollectionOpen(false)
@@ -126,7 +126,7 @@ function EggProductionContent() {
         recordedBy: user?.name || "Unknown",
       })
       toast.success("Egg purchase recorded", {
-        description: `${batch.reference} · added to boutique stock`,
+        description: `${batch.reference} Â· added to boutique stock`,
       })
       setPurchaseForm({ supplierName: "", date: "", quantity: "", costPerTray: "3500" })
       setPurchaseOpen(false)
@@ -158,11 +158,11 @@ function EggProductionContent() {
 
       if (distributeType === "transfer") {
         toast.success("Eggs transferred to boutique", {
-          description: `${result.transfer.reference} · ${distForm.quantity} tray(s) · Internal (not revenue)`,
+          description: `${result.transfer.reference} Â· ${distForm.quantity} tray(s) Â· Internal (not revenue)`,
         })
       } else if (distributeType === "farm_sale") {
         toast.success("Farm sale recorded", {
-          description: `${result.sale.reference} · ${formatRWF(result.sale.total)}`,
+          description: `${result.sale.reference} Â· ${formatRWF(result.sale.total)}`,
         })
       } else {
         toast.success("Damaged eggs recorded")
@@ -179,7 +179,7 @@ function EggProductionContent() {
         title="Egg Production"
         subtitle="Daily collection, batch tracking, and distribution"
       />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         {/* Stats */}
         <div className="grid gap-4 sm:grid-cols-3">
           <Card className="p-5">
@@ -219,7 +219,7 @@ function EggProductionContent() {
               <Sprout className="h-4 w-4" /> Farm-Produced Batches
             </CardTitle>
             <CardDescription>
-              FR-046 – FR-055 · BR-008 · BR-009 — every produced egg is either transferred, sold, damaged, or retained
+              FR-046 â€“ FR-055 Â· BR-008 Â· BR-009 â€” every produced egg is either transferred, sold, damaged, or retained
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -258,7 +258,7 @@ function EggProductionContent() {
                           {formatDate(b.date)}
                         </TableCell>
                         <TableCell className="text-xs">
-                          {b.henGroupReference || "—"}
+                          {b.henGroupReference || "â€”"}
                         </TableCell>
                         <TableCell className="text-right font-semibold">
                           {b.quantity}
@@ -322,7 +322,7 @@ function EggProductionContent() {
               <Store className="h-4 w-4" /> Purchased Egg Batches
             </CardTitle>
             <CardDescription>
-              FR-050 · BR-008 — kept distinguishable from farm-produced eggs
+              FR-050 Â· BR-008 â€” kept distinguishable from farm-produced eggs
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -371,7 +371,7 @@ function EggProductionContent() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Record Daily Egg Collection</DialogTitle>
-            <DialogDescription>FR-046 · FR-047 · FR-048 — 1 tray = 30 eggs</DialogDescription>
+            <DialogDescription>FR-046 Â· FR-047 Â· FR-048 â€” 1 tray = 30 eggs</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div className="space-y-2">
@@ -384,7 +384,7 @@ function EggProductionContent() {
                 <SelectContent>
                   {henGroups.map((g) => (
                     <SelectItem key={g.id} value={g.id}>
-                      {g.reference} · {g.name} ({g.currentQuantity} hens)
+                      {g.reference} Â· {g.name} ({g.currentQuantity} hens)
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -417,7 +417,7 @@ function EggProductionContent() {
                 onChange={(e) => setCollectionForm({ ...collectionForm, costPerTray: e.target.value })}
               />
               <p className="text-[11px] text-muted-foreground">
-                Estimated production cost per tray — used for profitability valuation.
+                Estimated production cost per tray â€” used for profitability valuation.
               </p>
             </div>
             {collectionError && <p className="text-sm text-destructive">{collectionError}</p>}
@@ -440,7 +440,7 @@ function EggProductionContent() {
           <DialogHeader>
             <DialogTitle>Record Egg Purchase</DialogTitle>
             <DialogDescription>
-              FR-050 — creates a PURCHASED batch and adds directly to boutique stock (BR-008)
+              FR-050 â€” creates a PURCHASED batch and adds directly to boutique stock (BR-008)
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
@@ -502,7 +502,7 @@ function EggProductionContent() {
               {distributeType === "damaged" && "Record Damaged Eggs"}
             </DialogTitle>
             <DialogDescription>
-              {distributeBatch?.reference} · {getBatchRemaining(distributeBatch || { quantity: 0, source: "FARM", distributions: [] })} tray(s) remaining
+              {distributeBatch?.reference} Â· {getBatchRemaining(distributeBatch || { quantity: 0, source: "FARM", distributions: [] })} tray(s) remaining
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
@@ -601,7 +601,7 @@ function EggProductionContent() {
           <SheetHeader>
             <SheetTitle>{detailBatch?.reference}</SheetTitle>
             <SheetDescription>
-              {detailBatch?.source === "FARM" ? "Farm-produced batch" : "Purchased batch"} ·{" "}
+              {detailBatch?.source === "FARM" ? "Farm-produced batch" : "Purchased batch"} Â·{" "}
               {detailBatch?.date}
             </SheetDescription>
           </SheetHeader>
@@ -630,15 +630,15 @@ function EggProductionContent() {
                       <div key={d.id} className="flex items-start justify-between border-b pb-2 last:border-0 text-xs">
                         <div>
                           <p className="font-medium capitalize">
-                            {d.type === "transfer" && "→ Boutique transfer"}
-                            {d.type === "farm_sale" && "→ Farm sale"}
-                            {d.type === "damaged" && "✕ Damaged"}
+                            {d.type === "transfer" && "â†’ Boutique transfer"}
+                            {d.type === "farm_sale" && "â†’ Farm sale"}
+                            {d.type === "damaged" && "âœ• Damaged"}
                           </p>
                           <p className="text-muted-foreground">
                             {d.date}
-                            {d.reference ? ` · ${d.reference}` : ""}
-                            {d.amount ? ` · ${formatRWF(d.amount)}` : ""}
-                            {d.note ? ` · ${d.note}` : ""}
+                            {d.reference ? ` Â· ${d.reference}` : ""}
+                            {d.amount ? ` Â· ${formatRWF(d.amount)}` : ""}
+                            {d.note ? ` Â· ${d.note}` : ""}
                           </p>
                         </div>
                         <span className="font-semibold">{d.quantity}</span>
@@ -675,10 +675,10 @@ function DistributionBar({ batch, breakdown }) {
         )}
       </div>
       <div className="flex flex-wrap gap-2 text-[10px] text-muted-foreground">
-        {breakdown.transferred > 0 && <span>→ {breakdown.transferred} boutique</span>}
-        {breakdown.soldDirect > 0 && <span>₣ {breakdown.soldDirect} farm sale</span>}
-        {breakdown.damaged > 0 && <span>✕ {breakdown.damaged} damaged</span>}
-        {breakdown.remaining > 0 && <span>◦ {breakdown.remaining} retained</span>}
+        {breakdown.transferred > 0 && <span>â†’ {breakdown.transferred} boutique</span>}
+        {breakdown.soldDirect > 0 && <span>â‚£ {breakdown.soldDirect} farm sale</span>}
+        {breakdown.damaged > 0 && <span>âœ• {breakdown.damaged} damaged</span>}
+        {breakdown.remaining > 0 && <span>â—¦ {breakdown.remaining} retained</span>}
       </div>
     </div>
   )
