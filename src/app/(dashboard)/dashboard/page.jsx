@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
@@ -66,7 +66,7 @@ function DashboardSkeleton() {
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       <Topbar title="Dashboard" subtitle="Loading workspace..." />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {[1, 2, 3, 4].map((i) => (
             <Card key={i} className="h-28 animate-pulse bg-muted/40" />
@@ -91,7 +91,7 @@ export default function DashboardPage() {
     }
   }, [hasHydrated, isAuthenticated, router])
 
-  // Never return null — render a skeleton so Next.js can validate the segment
+  // Never return null â€” render a skeleton so Next.js can validate the segment
   if (!hasHydrated || !isAuthenticated) {
     return <DashboardSkeleton />
   }
@@ -105,15 +105,15 @@ export default function DashboardPage() {
     <div className="flex flex-1 flex-col overflow-hidden">
       <Topbar
         title="Owner Dashboard"
-        subtitle="Consolidated business performance · Boutique & Farm"
+        subtitle="Consolidated business performance Â· Boutique & Farm"
       />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         {/* KPI Row */}
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <KpiCard
             title="Total Revenue"
             value={formatRWF(ownerKpis.totalRevenue)}
-            hint="External sales only · Transfers excluded"
+            hint="External sales only Â· Transfers excluded"
             icon={TrendingUp}
             trend="+12.4% vs last month"
             trendUp
@@ -121,7 +121,7 @@ export default function DashboardPage() {
           <KpiCard
             title="Estimated Operating Profit"
             value={formatRWF(ownerKpis.operatingProfit)}
-            hint="Revenue − COGS − Operating expenses"
+            hint="Revenue âˆ’ COGS âˆ’ Operating expenses"
             icon={TrendingUp}
             trend="+8.1% vs last month"
             trendUp
@@ -150,7 +150,7 @@ export default function DashboardPage() {
             <CardHeader>
               <CardTitle>Revenue vs Expenses (RWF)</CardTitle>
               <CardDescription>
-                Boutique + Farm external revenue · Internal transfers excluded
+                Boutique + Farm external revenue Â· Internal transfers excluded
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -245,7 +245,7 @@ export default function DashboardPage() {
               <CardTitle className="flex items-center gap-2">
                 <Egg className="h-4 w-4" /> Egg Production (7 days)
               </CardTitle>
-              <CardDescription>Produced · Transferred · Sold directly</CardDescription>
+              <CardDescription>Produced Â· Transferred Â· Sold directly</CardDescription>
             </CardHeader>
             <CardContent>
               <ChartContainer config={eggChartConfig} className="h-[220px] w-full">
@@ -374,10 +374,10 @@ export default function DashboardPage() {
                     </div>
                     <div>
                       <p className="font-medium">
-                        {tx.reference} · {tx.type}
+                        {tx.reference} Â· {tx.type}
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        {tx.payment} · {tx.user} · {formatDate(tx.date)}
+                        {tx.payment} Â· {tx.user} Â· {formatDate(tx.date)}
                       </p>
                     </div>
                   </div>
@@ -404,9 +404,9 @@ function EmployeeDashboard({ user }) {
     <div className="flex flex-1 flex-col overflow-hidden">
       <Topbar
         title="Boutique Operations"
-        subtitle={`Welcome back, ${user?.name?.split(" ")[0]} · Restricted operational view`}
+        subtitle={`Welcome back, ${user?.name?.split(" ")[0]} Â· Restricted operational view`}
       />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <KpiCard
             title="Sales Today"
@@ -450,14 +450,14 @@ function EmployeeDashboard({ user }) {
                     <div>
                       <p className="font-medium">{sale.reference}</p>
                       <p className="text-xs text-muted-foreground">
-                        {sale.customer} · {formatDate(sale.date)}
+                        {sale.customer} Â· {formatDate(sale.date)}
                       </p>
                     </div>
                     <div className="text-right">
                       <p className="font-semibold">{formatRWF(sale.total)}</p>
                       <p className="text-xs text-muted-foreground">
-                        Cash {formatRWF(sale.cash)} · MoMo {formatRWF(sale.mobileMoney)}
-                        {sale.credit > 0 && ` · Credit ${formatRWF(sale.credit)}`}
+                        Cash {formatRWF(sale.cash)} Â· MoMo {formatRWF(sale.mobileMoney)}
+                        {sale.credit > 0 && ` Â· Credit ${formatRWF(sale.credit)}`}
                       </p>
                     </div>
                   </div>
@@ -477,7 +477,7 @@ function EmployeeDashboard({ user }) {
                   <div>
                     <p className="text-sm font-medium">Farm-produced eggs available</p>
                     <p className="text-xs text-muted-foreground">
-                      Batch EGG-2026-1222 · Farm → Boutique
+                      Batch EGG-2026-1222 Â· Farm â†’ Boutique
                     </p>
                   </div>
                   <Badge variant="secondary">140 trays</Badge>
