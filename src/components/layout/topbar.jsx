@@ -1,9 +1,8 @@
-// src/components/layout/topbar.jsx
 "use client"
 
 import { useRouter } from "next/navigation"
 import { useTheme } from "next-themes"
-import { LogOut, Moon, Sun, Repeat, User } from "lucide-react"
+import { LogOut, Moon, Sun, Repeat, Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -16,6 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { useAuthStore } from "@/lib/store"
+import { useUIStore } from "@/lib/ui-store"
 import { LanguageSwitcher } from "@/components/layout/language-switcher"
 import { useTranslation } from "@/lib/use-translation"
 
@@ -23,6 +23,7 @@ export function Topbar({ title, subtitle }) {
   const router = useRouter()
   const { theme, setTheme } = useTheme()
   const { user, logout, switchRole } = useAuthStore()
+  const { toggleMobileNav } = useUIStore()
   const { t } = useTranslation()
 
   const initials = user?.name
@@ -32,30 +33,52 @@ export function Topbar({ title, subtitle }) {
     .slice(0, 2)
 
   return (
-    <header className="flex h-16 items-center justify-between border-b bg-background px-6">
-      <div>
-        <h1 className="text-lg font-semibold leading-tight">{title}</h1>
-        {subtitle && <p className="text-xs text-muted-foreground">{subtitle}</p>}
+    <header className="flex h-16 shrink-0 items-center justify-between gap-2 border-b bg-background px-4 sm:px-6">
+      <div className="flex min-w-0 items-center gap-2">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-9 w-9 shrink-0 lg:hidden"
+          onClick={toggleMobileNav}
+          aria-label="Open navigation"
+        >
+          <Menu className="h-5 w-5" />
+        </Button>
+
+        <div className="min-w-0">
+          <h1 className="truncate text-base font-semibold leading-tight sm:text-lg">
+            {title}
+          </h1>
+          {subtitle && (
+            <p className="truncate text-[11px] text-muted-foreground sm:text-xs">
+              {subtitle}
+            </p>
+          )}
+        </div>
       </div>
 
-      <div className="flex items-center gap-2">
-      <Badge variant="outline" className="hidden sm:inline-flex">
-        {user?.role === "OWNER" ? t("topbar.ownerView") : t("topbar.employeeView")}
-      </Badge>
+      <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        <Badge variant="outline" className="hidden sm:inline-flex">
+          {user?.role === "OWNER" ? t("topbar.ownerView") : t("topbar.employeeView")}
+        </Badge>
 
         <Button
           variant="outline"
           size="sm"
           onClick={switchRole}
           title="Demo: switch between Owner and Employee"
+          className="hidden md:inline-flex"
         >
           <Repeat className="mr-1.5 h-3.5 w-3.5" />
-         {t("topbar.switchRole")}
+          {t("topbar.switchRole")}
         </Button>
-        <LanguageSwitcher compact />
+
+        <LanguageSwitcher compact className="h-8 w-[80px] text-xs" />
+
         <Button
           variant="ghost"
           size="icon"
+          className="h-9 w-9"
           onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
           aria-label="Toggle theme"
         >
