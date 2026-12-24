@@ -1,4 +1,4 @@
-// src/app/(dashboard)/farm/page.jsx
+﻿// src/app/(dashboard)/farm/page.jsx
 "use client"
 
 import Link from "next/link"
@@ -41,7 +41,7 @@ function FarmOverviewContent() {
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       <Topbar title="Farm Overview" subtitle="Livestock population and farm health snapshot" />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Card className="p-5">
             <div className="flex items-center justify-between">
