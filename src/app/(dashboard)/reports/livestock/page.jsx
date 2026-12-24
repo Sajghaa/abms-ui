@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { Bird, PiggyBank, HeartPulse, Baby } from "lucide-react"
 import { Topbar } from "@/components/layout/topbar"
@@ -26,7 +26,7 @@ function LivestockReportContent() {
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       <Topbar title="Livestock Report" subtitle="Hen groups, pig population, health, and reproduction" />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Card className="p-5">
             <div className="flex justify-between items-center">
@@ -62,7 +62,7 @@ function LivestockReportContent() {
         <Card>
           <CardHeader>
             <CardTitle>Hen Group Summary</CardTitle>
-            <CardDescription>FR-061 · FR-062 · FR-125</CardDescription>
+            <CardDescription>FR-061 Â· FR-062 Â· FR-125</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
@@ -101,7 +101,7 @@ function LivestockReportContent() {
         <Card>
           <CardHeader>
             <CardTitle>Individual Pig Status Summary</CardTitle>
-            <CardDescription>FR-073 · FR-074</CardDescription>
+            <CardDescription>FR-073 Â· FR-074</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
@@ -118,8 +118,8 @@ function LivestockReportContent() {
                 {pigs.map((p) => (
                   <TableRow key={p.id}>
                     <TableCell className="font-medium">{p.tag}</TableCell>
-                    <TableCell>{p.name || "—"}</TableCell>
-                    <TableCell className="text-xs text-muted-foreground">{p.breed || "—"}</TableCell>
+                    <TableCell>{p.name || "â€”"}</TableCell>
+                    <TableCell className="text-xs text-muted-foreground">{p.breed || "â€”"}</TableCell>
                     <TableCell className="text-xs">{p.sex}</TableCell>
                     <TableCell><Badge variant="secondary">{p.status}</Badge></TableCell>
                   </TableRow>
