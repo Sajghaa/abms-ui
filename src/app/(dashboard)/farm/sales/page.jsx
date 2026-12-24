@@ -1,4 +1,4 @@
-// src/app/(dashboard)/farm/sales/page.jsx
+﻿// src/app/(dashboard)/farm/sales/page.jsx
 "use client"
 
 import { useState } from "react"
@@ -79,7 +79,7 @@ function FarmSalesContent() {
         recordedBy: user?.name || "Unknown",
       })
       toast.success("Farm sale recorded", {
-        description: `${result.sale.reference} · ${formatRWF(result.sale.total)}`,
+        description: `${result.sale.reference} Â· ${formatRWF(result.sale.total)}`,
       })
       setForm({ eggBatchId: "", quantity: "", unitPrice: "4500", customerName: "", paymentMethod: "cash" })
       setSaleOpen(false)
@@ -92,9 +92,9 @@ function FarmSalesContent() {
     <div className="flex flex-1 flex-col overflow-hidden">
       <Topbar
         title="Farm Sales"
-        subtitle="Direct farm product sales — counted as farm revenue"
+        subtitle="Direct farm product sales â€” counted as farm revenue"
       />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="grid gap-4 sm:grid-cols-3">
           <Card className="p-5">
             <p className="text-sm text-muted-foreground">Total Farm Sales</p>
@@ -122,7 +122,7 @@ function FarmSalesContent() {
               <Receipt className="h-4 w-4" /> Direct Farm Sales
             </CardTitle>
             <CardDescription>
-              FR-052 · FR-109 — counted as farm revenue, not boutique revenue
+              FR-052 Â· FR-109 â€” counted as farm revenue, not boutique revenue
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -180,7 +180,7 @@ function FarmSalesContent() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Record Direct Farm Sale</DialogTitle>
-            <DialogDescription>FR-052 · selects a batch with remaining quantity</DialogDescription>
+            <DialogDescription>FR-052 Â· selects a batch with remaining quantity</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div className="space-y-2">
@@ -190,7 +190,7 @@ function FarmSalesContent() {
                 <SelectContent>
                   {availableBatches.map((b) => (
                     <SelectItem key={b.id} value={b.id}>
-                      {b.reference} · {getBatchRemaining(b)} tray(s) remaining
+                      {b.reference} Â· {getBatchRemaining(b)} tray(s) remaining
                     </SelectItem>
                   ))}
                 </SelectContent>
