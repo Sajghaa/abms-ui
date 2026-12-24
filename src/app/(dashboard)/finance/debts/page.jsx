@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { CreditCard, Truck, HandCoins } from "lucide-react"
@@ -82,7 +82,7 @@ function DebtsContent() {
         recordedBy: user?.name || "Unknown",
       })
       toast.success("Supplier payment recorded", {
-        description: `${formatRWF(Number(amount))} → ${payable.supplierName}`,
+        description: `${formatRWF(Number(amount))} â†’ ${payable.supplierName}`,
       })
       setPayable(null)
     } catch (err) {
@@ -96,7 +96,7 @@ function DebtsContent() {
         title="Debts"
         subtitle="Customer receivables and supplier payables"
       />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="grid gap-4 sm:grid-cols-3">
           <Card className="p-5">
             <div className="flex items-center justify-between">
@@ -126,14 +126,14 @@ function DebtsContent() {
             <p className="mt-2 text-2xl font-bold">
               {formatRWF(totalReceivables - totalPayables)}
             </p>
-            <p className="text-xs text-muted-foreground mt-1">Receivables − Payables</p>
+            <p className="text-xs text-muted-foreground mt-1">Receivables âˆ’ Payables</p>
           </Card>
         </div>
 
         <Card>
           <CardHeader>
             <CardTitle>Customer Receivables</CardTitle>
-            <CardDescription>FR-115 · §7.4 — payments are recorded from the Customers page</CardDescription>
+            <CardDescription>FR-115 Â· Â§7.4 â€” payments are recorded from the Customers page</CardDescription>
           </CardHeader>
           <CardContent>
             {debtors.length === 0 ? (
@@ -154,7 +154,7 @@ function DebtsContent() {
                   {debtors.map((c) => (
                     <TableRow key={c.id}>
                       <TableCell className="font-medium">{c.name}</TableCell>
-                      <TableCell className="text-xs text-muted-foreground">{c.phone || "—"}</TableCell>
+                      <TableCell className="text-xs text-muted-foreground">{c.phone || "â€”"}</TableCell>
                       <TableCell className="text-right">{formatRWF(c.totalCreditSales)}</TableCell>
                       <TableCell className="text-right">
                         <Badge variant="destructive">{formatRWF(c.outstandingBalance)}</Badge>
@@ -170,7 +170,7 @@ function DebtsContent() {
         <Card>
           <CardHeader>
             <CardTitle>Supplier Payables</CardTitle>
-            <CardDescription>FR-116 · record payments against outstanding supplier balances</CardDescription>
+            <CardDescription>FR-116 Â· record payments against outstanding supplier balances</CardDescription>
           </CardHeader>
           <CardContent>
             {supplierPayables.length === 0 ? (
@@ -197,7 +197,7 @@ function DebtsContent() {
                       <TableRow key={p.id}>
                         <TableCell className="font-medium">{p.supplierName}</TableCell>
                         <TableCell className="text-xs text-muted-foreground">{p.description}</TableCell>
-                        <TableCell className="text-xs">{p.dueDate || "—"}</TableCell>
+                        <TableCell className="text-xs">{p.dueDate || "â€”"}</TableCell>
                         <TableCell className="text-right">{formatRWF(p.amount)}</TableCell>
                         <TableCell className="text-right text-muted-foreground">
                           {formatRWF(p.paidAmount)}
@@ -237,7 +237,7 @@ function DebtsContent() {
       <Dialog open={!!payable} onOpenChange={(o) => !o && setPayable(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Record supplier payment — {payable?.supplierName}</DialogTitle>
+            <DialogTitle>Record supplier payment â€” {payable?.supplierName}</DialogTitle>
             <DialogDescription>
               Remaining: {formatRWF((payable?.amount || 0) - (payable?.paidAmount || 0))}
             </DialogDescription>
