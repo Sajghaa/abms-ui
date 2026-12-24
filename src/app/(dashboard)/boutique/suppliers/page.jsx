@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { Truck, Plus, Search, Phone, Mail } from "lucide-react"
@@ -120,7 +120,7 @@ function SuppliersContent() {
         title="Suppliers"
         subtitle="Supplier directory, purchase history, and payables"
       />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="grid gap-4 sm:grid-cols-3">
           <Card className="p-5">
             <div className="flex items-center justify-between">
@@ -163,7 +163,7 @@ function SuppliersContent() {
             <CardTitle className="flex items-center gap-2">
               <Truck className="h-4 w-4" /> Supplier Directory
             </CardTitle>
-            <CardDescription>FR-039 · FR-040 · FR-044</CardDescription>
+            <CardDescription>FR-039 Â· FR-040 Â· FR-044</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
@@ -185,7 +185,7 @@ function SuppliersContent() {
                       <TableCell>
                         <div>
                           <p className="font-medium">{s.name}</p>
-                          <p className="text-xs text-muted-foreground">{s.address || "—"}</p>
+                          <p className="text-xs text-muted-foreground">{s.address || "â€”"}</p>
                         </div>
                       </TableCell>
                       <TableCell>
@@ -223,7 +223,7 @@ function SuppliersContent() {
                         )}
                         {canSeeDebts && bal > 0 && (
                           <p className="text-[10px] text-muted-foreground mt-1">
-                            Settle in Finance → Debts
+                            Settle in Finance â†’ Debts
                           </p>
                         )}
                       </TableCell>
@@ -247,7 +247,7 @@ function SuppliersContent() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Add Supplier</DialogTitle>
-            <DialogDescription>FR-039 · FR-040</DialogDescription>
+            <DialogDescription>FR-039 Â· FR-040</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div className="space-y-2">
