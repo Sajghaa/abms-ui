@@ -1,4 +1,4 @@
-// src/app/(dashboard)/boutique/customers/page.jsx
+﻿// src/app/(dashboard)/boutique/customers/page.jsx
 "use client"
 
 import { useState } from "react"
@@ -107,7 +107,7 @@ function CustomersContent() {
         title="Customers"
         subtitle="Customer records, purchase history, and debt tracking"
       />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="grid gap-4 sm:grid-cols-3">
           <Card className="p-5">
             <p className="text-sm text-muted-foreground">Total Customers</p>
@@ -145,7 +145,7 @@ function CustomersContent() {
             <CardTitle className="flex items-center gap-2">
               <Users className="h-4 w-4" /> Customer List
             </CardTitle>
-            <CardDescription>FR-033 – FR-038 · BR-005 · BR-006</CardDescription>
+            <CardDescription>FR-033 â€“ FR-038 Â· BR-005 Â· BR-006</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
@@ -162,7 +162,7 @@ function CustomersContent() {
                 {filtered.map((c) => (
                   <TableRow key={c.id}>
                     <TableCell className="font-medium">{c.name}</TableCell>
-                    <TableCell className="text-muted-foreground">{c.phone || "—"}</TableCell>
+                    <TableCell className="text-muted-foreground">{c.phone || "â€”"}</TableCell>
                     <TableCell className="text-right">
                       {formatRWF(c.totalCreditSales)}
                     </TableCell>
@@ -210,7 +210,7 @@ function CustomersContent() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Add Customer</DialogTitle>
-            <DialogDescription>FR-033 · FR-034</DialogDescription>
+            <DialogDescription>FR-033 Â· FR-034</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div className="space-y-2">
@@ -248,7 +248,7 @@ function CustomersContent() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Record payment — {paymentCustomer?.name}</DialogTitle>
+            <DialogTitle>Record payment â€” {paymentCustomer?.name}</DialogTitle>
             <DialogDescription>
               Outstanding: {formatRWF(paymentCustomer?.outstandingBalance || 0)} (BR-006)
             </DialogDescription>
