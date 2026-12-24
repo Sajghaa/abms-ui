@@ -1,4 +1,4 @@
-// src/app/(dashboard)/farm/breeding/page.jsx
+﻿// src/app/(dashboard)/farm/breeding/page.jsx
 "use client"
 
 import { Baby, CalendarHeart } from "lucide-react"
@@ -22,14 +22,14 @@ function BreedingContent() {
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       <Topbar title="Breeding & Pregnancy" subtitle="Reproductive management across sows" />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="grid gap-4 lg:grid-cols-2">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <CalendarHeart className="h-4 w-4 text-violet-500" /> Pregnancy Records
               </CardTitle>
-              <CardDescription>FR-080 – FR-083</CardDescription>
+              <CardDescription>FR-080 â€“ FR-083</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               {pregnancies.length === 0 ? (
@@ -44,10 +44,10 @@ function BreedingContent() {
                       <Badge variant="secondary">{p.status}</Badge>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      Breeding: {p.breedingDate || "—"} · Confirmed: {p.confirmationDate || "—"}
+                      Breeding: {p.breedingDate || "â€”"} Â· Confirmed: {p.confirmationDate || "â€”"}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      Expected farrowing: {p.expectedFarrowingDate || "—"}
+                      Expected farrowing: {p.expectedFarrowingDate || "â€”"}
                     </p>
                     {p.notes && <p className="text-xs">{p.notes}</p>}
                   </div>
@@ -61,7 +61,7 @@ function BreedingContent() {
               <CardTitle className="flex items-center gap-2">
                 <Baby className="h-4 w-4 text-primary" /> Farrowing Records
               </CardTitle>
-              <CardDescription>FR-084 – FR-087</CardDescription>
+              <CardDescription>FR-084 â€“ FR-087</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               {farrowings.length === 0 ? (
