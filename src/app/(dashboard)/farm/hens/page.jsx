@@ -1,4 +1,4 @@
-// src/app/(dashboard)/farm/hens/page.jsx
+﻿// src/app/(dashboard)/farm/hens/page.jsx
 "use client"
 
 import { useState } from "react"
@@ -55,7 +55,7 @@ function HenGroupsContent() {
     setGroupError("")
     try {
       addHenGroup(newGroup)
-      toast.success("Hen group created", { description: `${newGroup.reference} — ${newGroup.name}` })
+      toast.success("Hen group created", { description: `${newGroup.reference} â€” ${newGroup.name}` })
       setNewGroup({ reference: "", name: "", initialQuantity: "", status: "Growing" })
       setAddGroupOpen(false)
     } catch (err) {
@@ -100,7 +100,7 @@ function HenGroupsContent() {
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       <Topbar title="Hen Groups" subtitle="Group-level hen management and population history" />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="flex justify-end">
           <Button onClick={() => setAddGroupOpen(true)}>
             <Plus className="mr-1.5 h-4 w-4" /> New Hen Group
@@ -113,7 +113,7 @@ function HenGroupsContent() {
               <CardHeader className="flex flex-row items-start justify-between">
                 <div>
                   <CardTitle className="flex items-center gap-2">
-                    <Bird className="h-4 w-4 text-primary" /> {g.reference} · {g.name}
+                    <Bird className="h-4 w-4 text-primary" /> {g.reference} Â· {g.name}
                   </CardTitle>
                   <CardDescription>Started with {g.initialQuantity} hens</CardDescription>
                 </div>
@@ -152,13 +152,13 @@ function HenGroupsContent() {
                   <div className="rounded-lg bg-muted/50 p-3 text-xs space-y-1">
                     {g.additions.slice(0, 3).map((a) => (
                       <div key={a.id} className="flex justify-between">
-                        <span className="text-muted-foreground">+{a.quantity} · {a.date}</span>
+                        <span className="text-muted-foreground">+{a.quantity} Â· {a.date}</span>
                         <span>{a.note || "Addition"}</span>
                       </div>
                     ))}
                     {g.deaths.slice(0, 3).map((d) => (
                       <div key={d.id} className="flex justify-between text-destructive">
-                        <span>-{d.quantity} · {d.date}</span>
+                        <span>-{d.quantity} Â· {d.date}</span>
                         <span>{d.cause || "Death"}</span>
                       </div>
                     ))}
@@ -175,7 +175,7 @@ function HenGroupsContent() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>New Hen Group</DialogTitle>
-            <DialogDescription>FR-056 · FR-057 · FR-058</DialogDescription>
+            <DialogDescription>FR-056 Â· FR-057 Â· FR-058</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div className="space-y-2">
@@ -234,7 +234,7 @@ function HenGroupsContent() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>
-              {actionType === "addition" ? "Add hens" : "Record deaths"} — {selectedGroup?.reference}
+              {actionType === "addition" ? "Add hens" : "Record deaths"} â€” {selectedGroup?.reference}
             </DialogTitle>
             <DialogDescription>
               Current population: {selectedGroup?.currentQuantity} hens
