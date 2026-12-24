@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { CreditCard, Plus, Banknote, Smartphone } from "lucide-react"
@@ -74,7 +74,7 @@ function PaymentsContent() {
         recordedBy: user?.name || "Unknown",
       })
       toast.success("Customer payment recorded", {
-        description: `${payment.reference} · ${formatRWF(payment.amount)}`,
+        description: `${payment.reference} Â· ${formatRWF(payment.amount)}`,
       })
       setCustomerId("")
       setAmount("")
@@ -91,7 +91,7 @@ function PaymentsContent() {
         title="Payments"
         subtitle="Sale payments, customer debt payments, and payment method summary"
       />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="grid gap-4 sm:grid-cols-4">
           <Card className="p-5">
             <div className="flex items-center justify-between">
@@ -154,7 +154,7 @@ function PaymentsContent() {
             <Card>
               <CardHeader>
                 <CardTitle>Unified Payment Ledger</CardTitle>
-                <CardDescription>FR-025 – FR-029 · includes mixed sale payments and debt settlements</CardDescription>
+                <CardDescription>FR-025 â€“ FR-029 Â· includes mixed sale payments and debt settlements</CardDescription>
               </CardHeader>
               <CardContent>
                 <Table>
@@ -238,7 +238,7 @@ function PaymentsContent() {
               <CardHeader>
                 <CardTitle>Sale Payment Breakdown</CardTitle>
                 <CardDescription>
-                  FR-025 · FR-026 · FR-028 · mixed payments split across Cash, Mobile Money, and Credit
+                  FR-025 Â· FR-026 Â· FR-028 Â· mixed payments split across Cash, Mobile Money, and Credit
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -268,7 +268,7 @@ function PaymentsContent() {
                           {s.credit > 0 ? (
                             <Badge variant="destructive">{formatRWF(s.credit)}</Badge>
                           ) : (
-                            "—"
+                            "â€”"
                           )}
                         </TableCell>
                         <TableCell className="text-right font-semibold">
@@ -286,7 +286,7 @@ function PaymentsContent() {
             <Card>
               <CardHeader>
                 <CardTitle>Customer Debt Payments</CardTitle>
-                <CardDescription>FR-037 · FR-038 · BR-006 — payments reduce outstanding customer balances</CardDescription>
+                <CardDescription>FR-037 Â· FR-038 Â· BR-006 â€” payments reduce outstanding customer balances</CardDescription>
               </CardHeader>
               <CardContent>
                 {payments.length === 0 ? (
@@ -337,7 +337,7 @@ function PaymentsContent() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Record Customer Payment</DialogTitle>
-            <DialogDescription>FR-037 · BR-006 — reduces outstanding debt</DialogDescription>
+            <DialogDescription>FR-037 Â· BR-006 â€” reduces outstanding debt</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div className="space-y-2">
@@ -347,7 +347,7 @@ function PaymentsContent() {
                 <SelectContent>
                   {customersWithDebt.map((c) => (
                     <SelectItem key={c.id} value={c.id}>
-                      {c.name} — owes {formatRWF(c.outstandingBalance)}
+                      {c.name} â€” owes {formatRWF(c.outstandingBalance)}
                     </SelectItem>
                   ))}
                 </SelectContent>
