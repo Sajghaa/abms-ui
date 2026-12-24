@@ -1,4 +1,4 @@
-// src/app/(dashboard)/boutique/inventory/page.jsx
+﻿// src/app/(dashboard)/boutique/inventory/page.jsx
 "use client"
 
 import { useState } from "react"
@@ -90,7 +90,7 @@ function InventoryContent() {
         title="Boutique Inventory"
         subtitle="Stock levels, movements, and adjustments"
       />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="grid gap-4 sm:grid-cols-3">
           <Card className="p-5">
             <p className="text-sm text-muted-foreground">Products tracked</p>
@@ -115,7 +115,7 @@ function InventoryContent() {
             <CardTitle className="flex items-center gap-2">
               <Boxes className="h-4 w-4" /> Stock Levels
             </CardTitle>
-            <CardDescription>FR-013 · FR-018 · FR-019 · BR-002 · BR-003</CardDescription>
+            <CardDescription>FR-013 Â· FR-018 Â· FR-019 Â· BR-002 Â· BR-003</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
@@ -188,7 +188,7 @@ function InventoryContent() {
             <CardTitle className="flex items-center gap-2">
               <History className="h-4 w-4" /> Recent Stock Movements
             </CardTitle>
-            <CardDescription>FR-019 · BR-003 — every movement has a reason</CardDescription>
+            <CardDescription>FR-019 Â· BR-003 â€” every movement has a reason</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="divide-y">
@@ -209,7 +209,7 @@ function InventoryContent() {
                       </span>
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      {m.reason} · {m.recordedBy} · {formatDate(m.createdAt)}
+                      {m.reason} Â· {m.recordedBy} Â· {formatDate(m.createdAt)}
                     </p>
                   </div>
                   <Badge variant="outline" className="text-[10px]">
@@ -230,7 +230,7 @@ function InventoryContent() {
       <Dialog open={adjustOpen} onOpenChange={setAdjustOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Adjust stock — {selectedProduct?.name}</DialogTitle>
+            <DialogTitle>Adjust stock â€” {selectedProduct?.name}</DialogTitle>
             <DialogDescription>
               Current stock: {selectedProduct?.stock} {selectedProduct?.unit}. Every adjustment
               requires a documented reason (BR-003).
