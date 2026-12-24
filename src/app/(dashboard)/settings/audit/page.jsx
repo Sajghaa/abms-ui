@@ -1,4 +1,4 @@
- "use client"
+﻿ "use client"
 
 import { useState } from "react"
 import { History, Search } from "lucide-react"
@@ -36,8 +36,8 @@ function AuditHistoryContent() {
 
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
-      <Topbar title="Audit History" subtitle="Important activities and record changes (NFR-005 · BR-017)" />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <Topbar title="Audit History" subtitle="Important activities and record changes (NFR-005 Â· BR-017)" />
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="relative w-full sm:w-80">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
