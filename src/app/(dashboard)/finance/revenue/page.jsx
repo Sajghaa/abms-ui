@@ -5,7 +5,7 @@ import { TrendingUp, Store, Sprout, Info } from "lucide-react"
 import { Topbar } from "@/components/layout/topbar"
 import { AuthGate } from "@/components/layout/auth-gate"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { DateRangeFilter } from "@/app/(dashboard)/finance/date-range-filter"
+import { DateRangeFilter } from "@/components/finance/date-range-filter"
 import {
   ChartContainer,
   ChartTooltip,

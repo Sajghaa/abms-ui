@@ -15,7 +15,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Separator } from "@/components/ui/separator"
-import { DateRangeFilter } from "@/app/(dashboard)/finance/date-range-filter"
+import { DateRangeFilter } from "@/components/finance/date-range-filter"
 import { useBoutiqueStore } from "@/lib/boutique-store"
 import { useOperationsStore } from "@/lib/operations-store"
 import { useFinanceStore } from "@/lib/finance-store"
