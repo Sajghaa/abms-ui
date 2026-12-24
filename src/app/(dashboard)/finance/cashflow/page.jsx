@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { ArrowDownCircle, ArrowUpCircle, Wallet } from "lucide-react"
@@ -50,7 +50,7 @@ function CashFlowContent() {
       movements.push({
         id: `sale-${s.id}`,
         date: s.createdAt,
-        label: `Sale ${s.reference} — cash / mobile money`,
+        label: `Sale ${s.reference} â€” cash / mobile money`,
         amount: amt,
         direction: "in",
       })
@@ -69,7 +69,7 @@ function CashFlowContent() {
     movements.push({
       id: `cpay-${p.id}`,
       date: p.createdAt,
-      label: `Customer payment — ${p.customerName || p.reference}`,
+      label: `Customer payment â€” ${p.customerName || p.reference}`,
       amount: Number(p.amount || 0),
       direction: "in",
     })
@@ -78,7 +78,7 @@ function CashFlowContent() {
     movements.push({
       id: `exp-${e.id}`,
       date: e.createdAt || e.date,
-      label: `Expense: ${e.category} — ${e.description}`,
+      label: `Expense: ${e.category} â€” ${e.description}`,
       amount: Number(e.amount || 0),
       direction: "out",
     })
@@ -87,7 +87,7 @@ function CashFlowContent() {
     movements.push({
       id: `spay-${p.id}`,
       date: p.createdAt || p.date,
-      label: `Supplier payment — ${p.supplierName}`,
+      label: `Supplier payment â€” ${p.supplierName}`,
       amount: Number(p.amount || 0),
       direction: "out",
     })
@@ -98,9 +98,9 @@ function CashFlowContent() {
     <div className="flex flex-1 flex-col overflow-hidden">
       <Topbar
         title="Cash Flow"
-        subtitle="Cash received vs cash paid — credit sales excluded from cash in"
+        subtitle="Cash received vs cash paid â€” credit sales excluded from cash in"
       />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="flex justify-end">
           <DateRangeFilter
             from={from}
@@ -144,7 +144,7 @@ function CashFlowContent() {
         <Card>
           <CardHeader>
             <CardTitle>Cash Flow Breakdown</CardTitle>
-            <CardDescription>FR-114 — cash received vs credit sales</CardDescription>
+            <CardDescription>FR-114 â€” cash received vs credit sales</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid gap-4 md:grid-cols-2 text-sm">
@@ -184,7 +184,7 @@ function CashFlowContent() {
               </div>
             </div>
             <div className="rounded-lg bg-muted/50 p-3 text-xs text-muted-foreground mt-4">
-              Credit sales increase customer receivables but are not counted as cash until payment is received (SRS §7.4).
+              Credit sales increase customer receivables but are not counted as cash until payment is received (SRS Â§7.4).
             </div>
           </CardContent>
         </Card>
@@ -210,7 +210,7 @@ function CashFlowContent() {
                         {m.direction === "in" ? "In" : "Out"}
                       </Badge>
                       <span className="font-semibold">
-                        {m.direction === "in" ? "+" : "−"}
+                        {m.direction === "in" ? "+" : "âˆ’"}
                         {formatRWF(m.amount)}
                       </span>
                     </div>
