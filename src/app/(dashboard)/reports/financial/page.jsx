@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { Download } from "lucide-react"
@@ -66,8 +66,8 @@ function FinancialReportContent() {
 
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
-      <Topbar title="Financial Report" subtitle="Consolidated financial performance (FR-117 · FR-118)" />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <Topbar title="Financial Report" subtitle="Consolidated financial performance (FR-117 Â· FR-118)" />
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <DateRangeFilter
             from={from}
@@ -103,7 +103,7 @@ function FinancialReportContent() {
         <Card>
           <CardHeader>
             <CardTitle>Financial Summary</CardTitle>
-            <CardDescription>SRS §7.1 – §7.5 · Internal transfers excluded (BR-007)</CardDescription>
+            <CardDescription>SRS Â§7.1 â€“ Â§7.5 Â· Internal transfers excluded (BR-007)</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-2 text-sm">
