@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { Egg, Download } from "lucide-react"
@@ -66,8 +66,8 @@ function EggReportContent() {
 
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
-      <Topbar title="Egg Production Report" subtitle="Production, distribution, and valuation (FR-055 · BR-008 · BR-009)" />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <Topbar title="Egg Production Report" subtitle="Production, distribution, and valuation (FR-055 Â· BR-008 Â· BR-009)" />
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <DateRangeFilter
             from={from}
@@ -149,7 +149,7 @@ function EggReportContent() {
         <Card>
           <CardHeader>
             <CardTitle>Purchased Egg Batches</CardTitle>
-            <CardDescription>BR-008 — kept distinguishable from farm production</CardDescription>
+            <CardDescription>BR-008 â€” kept distinguishable from farm production</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
