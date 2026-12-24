@@ -30,9 +30,16 @@ import {
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useAuthStore } from "@/lib/store"
+import { useUIStore } from "@/lib/ui-store"
+import { useTranslation } from "@/lib/use-translation"
 import { can } from "@/lib/permissions"
 import { Button } from "@/components/ui/button"
-import { useTranslation } from "@/lib/use-translation"
+import {
+  Sheet,
+  SheetContent,
+  SheetTitle,
+  SheetDescription,
+} from "@/components/ui/sheet"
 
 const NAV_SECTIONS = [
   {
@@ -101,24 +108,27 @@ const NAV_SECTIONS = [
   },
 ]
 
-export function AppSidebar() {
+function SidebarContent({ mobile = false }) {
   const pathname = usePathname()
   const { user, sidebarCollapsed, toggleSidebar } = useAuthStore()
+  const { setMobileNavOpen } = useUIStore()
   const { t } = useTranslation()
   const role = user?.role || "BOUTIQUE_EMPLOYEE"
+  const collapsed = mobile ? false : sidebarCollapsed
 
   return (
-    <aside
-      className={cn(
-        "flex h-screen flex-col border-r bg-sidebar text-sidebar-foreground transition-all duration-200",
-        sidebarCollapsed ? "w-[68px]" : "w-64"
-      )}
-    >
+    <div className="flex h-full min-h-0 flex-col">
       {/* Brand */}
-      <div className="flex h-16 items-center justify-between border-b px-4">
-        {!sidebarCollapsed && (
+      <div
+        className={cn(
+          "flex h-16 shrink-0 items-center border-b px-4",
+          collapsed ? "justify-center" : "justify-between",
+          mobile && "pr-10"
+        )}
+      >
+        {!collapsed && (
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary font-bold text-primary-foreground">
               A
             </div>
             <div>
@@ -127,76 +137,108 @@ export function AppSidebar() {
             </div>
           </div>
         )}
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8"
-          onClick={toggleSidebar}
-          aria-label="Toggle sidebar"
-        >
-          {sidebarCollapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
-        </Button>
+        {!mobile && (
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8"
+            onClick={toggleSidebar}
+            aria-label="Toggle sidebar"
+          >
+            {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
+          </Button>
+        )}
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-4">
+      <nav className="flex-1 space-y-4 overflow-y-auto px-2 py-3">
         {NAV_SECTIONS.map((section) => {
           const visibleItems = section.items.filter((item) =>
             can(role, item.permission)
           )
           if (visibleItems.length === 0) return null
 
-     return (
-        <div key={section.labelKey}>
-          {!sidebarCollapsed && (
-            <p className="px-3 pb-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-              {t(section.labelKey)}
-            </p>
-          )}
-      
-          <div className="space-y-0.5">
-            {visibleItems.map((item) => {
-              const Icon = item.icon
-              const active =
-                pathname === item.href || pathname.startsWith(item.href + "/")
-            
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  title={sidebarCollapsed ? t(item.labelKey) : undefined}
-                  className={cn(
-                    "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                    active
-                      ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                      : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
-                    sidebarCollapsed && "justify-center px-2"
-                  )}
-                >
-                  <Icon className="h-4 w-4 shrink-0" />
-                  {!sidebarCollapsed && (
-                    <span className="truncate">{t(item.labelKey)}</span>
-                  )}
-                </Link>
-              )
-      })}
-    </div>
-  </div>
-)
+          return (
+            <div key={section.labelKey}>
+              {!collapsed && (
+                <p className="px-3 pb-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                  {t(section.labelKey)}
+                </p>
+              )}
+              <div className="space-y-0.5">
+                {visibleItems.map((item) => {
+                  const Icon = item.icon
+                  const active =
+                    pathname === item.href || pathname.startsWith(item.href + "/")
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      title={collapsed ? t(item.labelKey) : undefined}
+                      onClick={() => {
+                        if (mobile) setMobileNavOpen(false)
+                      }}
+                      className={cn(
+                        "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                        active
+                          ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                          : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
+                        collapsed && "justify-center px-2"
+                      )}
+                    >
+                      <Icon className="h-4 w-4 shrink-0" />
+                      {!collapsed && <span className="truncate">{t(item.labelKey)}</span>}
+                    </Link>
+                  )
+                })}
+              </div>
+            </div>
+          )
         })}
       </nav>
 
-      {/* Footer role indicator */}
+      {/* Footer */}
       <div className="border-t p-3">
-        {!sidebarCollapsed && (
+        {!collapsed && (
           <div className="rounded-md bg-muted/60 px-3 py-2 text-xs">
-            <p className="font-medium">{user?.name}</p>
+            <p className="truncate font-medium">{user?.name}</p>
             <p className="text-muted-foreground">
               {role === "OWNER" ? t("role.owner") : t("role.employee")}
             </p>
           </div>
         )}
       </div>
-    </aside>
+    </div>
+  )
+}
+
+export function AppSidebar() {
+  const { sidebarCollapsed } = useAuthStore()
+  const { mobileNavOpen, setMobileNavOpen } = useUIStore()
+
+  return (
+    <>
+      {/* Desktop sidebar */}
+      <aside
+        className={cn(
+          "hidden h-dvh shrink-0 flex-col border-r bg-sidebar text-sidebar-foreground transition-all duration-200 lg:flex",
+          sidebarCollapsed ? "w-[68px]" : "w-64"
+        )}
+      >
+        <SidebarContent />
+      </aside>
+
+      {/* Mobile drawer */}
+      <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
+        <SheetContent
+          side="left"
+          className="w-72 max-w-[85vw] border-r bg-sidebar p-0 text-sidebar-foreground"
+        >
+          <SheetTitle className="sr-only">Navigation</SheetTitle>
+          <SheetDescription className="sr-only">ABMS main navigation</SheetDescription>
+          <SidebarContent mobile />
+        </SheetContent>
+      </Sheet>
+    </>
   )
 }
