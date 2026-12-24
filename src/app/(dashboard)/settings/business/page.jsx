@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { Settings, Plus, Info, Globe } from "lucide-react"
@@ -56,8 +56,8 @@ function BusinessSettingsContent() {
 
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
-      <Topbar title="Business Settings" subtitle="Currency, units, categories, and valuation method (FR-009 · FR-105)" />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <Topbar title="Business Settings" subtitle="Currency, units, categories, and valuation method (FR-009 Â· FR-105)" />
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -76,7 +76,7 @@ function BusinessSettingsContent() {
             </div>
             <div className="space-y-2">
               <Label>Currency</Label>
-              <Input value={`${settings.currency} — Rwandan Franc`} disabled />
+              <Input value={`${settings.currency} â€” Rwandan Franc`} disabled />
             </div>
             <Button onClick={handleSaveBasic} disabled={!busName.trim()}>Save profile</Button>
           </CardContent>
@@ -103,7 +103,7 @@ function BusinessSettingsContent() {
         <Card>
           <CardHeader>
             <CardTitle>Farm Production Valuation (Open Decision #3)</CardTitle>
-            <CardDescription>SRS §7 — how farm-produced eggs and livestock are valued for profit calculations</CardDescription>
+            <CardDescription>SRS Â§7 â€” how farm-produced eggs and livestock are valued for profit calculations</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 max-w-lg">
             <Select
@@ -130,7 +130,7 @@ function BusinessSettingsContent() {
         <Card>
           <CardHeader>
             <CardTitle>Expense Categories</CardTitle>
-            <CardDescription>FR-105 — configurable categories used in expense forms</CardDescription>
+            <CardDescription>FR-105 â€” configurable categories used in expense forms</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex flex-wrap gap-2">
@@ -154,7 +154,7 @@ function BusinessSettingsContent() {
         <Card>
           <CardHeader>
             <CardTitle>Units of Measure</CardTitle>
-            <CardDescription>FR-009 — configured units used for products and farm inventory</CardDescription>
+            <CardDescription>FR-009 â€” configured units used for products and farm inventory</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-wrap gap-2">
             {settings.units.map((u) => (
