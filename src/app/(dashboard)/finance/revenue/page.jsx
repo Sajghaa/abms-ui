@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { TrendingUp, Store, Sprout, Info } from "lucide-react"
@@ -61,13 +61,13 @@ function RevenueContent() {
     <div className="flex flex-1 flex-col overflow-hidden">
       <Topbar
         title="Revenue"
-        subtitle="External sales only — internal transfers excluded (BR-007)"
+        subtitle="External sales only â€” internal transfers excluded (BR-007)"
       />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <Info className="h-4 w-4" />
-            Date filter applies to all revenue figures on this page (FR-118 · FR-127)
+            Date filter applies to all revenue figures on this page (FR-118 Â· FR-127)
           </div>
           <DateRangeFilter
             from={from}
@@ -85,7 +85,7 @@ function RevenueContent() {
               <TrendingUp className="h-4 w-4 text-primary" />
             </div>
             <p className="mt-2 text-2xl font-bold">{formatRWF(fin.totalRevenue)}</p>
-            <p className="text-xs text-muted-foreground mt-1">SRS §7.1</p>
+            <p className="text-xs text-muted-foreground mt-1">SRS Â§7.1</p>
           </Card>
           <Card className="p-5">
             <div className="flex items-center justify-between">
@@ -138,7 +138,7 @@ function RevenueContent() {
         <Card>
           <CardHeader>
             <CardTitle>Revenue Breakdown</CardTitle>
-            <CardDescription>FR-108 · FR-109 · FR-110 · FR-114</CardDescription>
+            <CardDescription>FR-108 Â· FR-109 Â· FR-110 Â· FR-114</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-2 text-sm">
@@ -155,7 +155,7 @@ function RevenueContent() {
                 <span>{formatRWF(fin.totalRevenue)}</span>
               </div>
               <div className="rounded-lg bg-muted/50 p-3 text-xs text-muted-foreground mt-2">
-                Internal egg and feed transfers (farm ↔ boutique) are recorded as inventory movements and excluded from revenue (BR-007).
+                Internal egg and feed transfers (farm â†” boutique) are recorded as inventory movements and excluded from revenue (BR-007).
               </div>
             </div>
           </CardContent>
