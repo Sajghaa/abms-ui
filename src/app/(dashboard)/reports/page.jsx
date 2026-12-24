@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import Link from "next/link"
 import { FileBarChart, ArrowRight, Receipt, Boxes, Bird, Egg, TrendingUp } from "lucide-react"
@@ -20,7 +20,7 @@ export default function ReportsHubPage() {
     <AuthGate permission="reports.view">
       <div className="flex flex-1 flex-col overflow-hidden">
         <Topbar title="Reports Hub" subtitle="Consolidated reporting across boutique and farm" />
-        <main className="flex-1 overflow-y-auto p-6 space-y-6">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {REPORTS.map((r) => {
               const Icon = r.icon
