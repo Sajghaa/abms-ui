@@ -1,4 +1,4 @@
-// src/app/(dashboard)/farm/pigs/[id]/page.jsx
+﻿// src/app/(dashboard)/farm/pigs/[id]/page.jsx
 "use client"
 
 import { useState } from "react"
@@ -158,7 +158,7 @@ function PigProfileContent() {
         note: statusNote,
         recordedBy: user?.name || "Unknown",
       })
-      toast.success("Status updated", { description: `${pig.tag} → ${newStatus}` })
+      toast.success("Status updated", { description: `${pig.tag} â†’ ${newStatus}` })
       setStatusOpen(false)
       setNewStatus("")
       setStatusNote("")
@@ -223,10 +223,10 @@ function PigProfileContent() {
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       <Topbar
-        title={`${pig.tag}${pig.name ? ` · ${pig.name}` : ""}`}
-        subtitle={group ? `${group.reference} · ${group.name}` : "Unassigned group"}
+        title={`${pig.tag}${pig.name ? ` Â· ${pig.name}` : ""}`}
+        subtitle={group ? `${group.reference} Â· ${group.name}` : "Unassigned group"}
       />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="flex items-center justify-between">
           <Button variant="ghost" size="sm" onClick={() => router.back()}>
             <ArrowLeft className="mr-1.5 h-4 w-4" /> Back
@@ -263,11 +263,11 @@ function PigProfileContent() {
                 </CardHeader>
                 <CardContent className="space-y-3 text-sm">
                   <InfoRow label="Identification" value={pig.tag} />
-                  <InfoRow label="Name / label" value={pig.name || "—"} />
-                  <InfoRow label="Breed" value={pig.breed || "—"} />
+                  <InfoRow label="Name / label" value={pig.name || "â€”"} />
+                  <InfoRow label="Breed" value={pig.breed || "â€”"} />
                   <InfoRow label="Sex" value={pig.sex} />
-                  <InfoRow label="Date of birth" value={pig.dob || "—"} />
-                  <InfoRow label="Group" value={group ? `${group.reference} · ${group.name}` : "Unassigned"} />
+                  <InfoRow label="Date of birth" value={pig.dob || "â€”"} />
+                  <InfoRow label="Group" value={group ? `${group.reference} Â· ${group.name}` : "Unassigned"} />
                 </CardContent>
               </Card>
 
@@ -278,8 +278,8 @@ function PigProfileContent() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3 text-sm">
-                  <InfoRow label="Source" value={pig.source || "—"} />
-                  <InfoRow label="Purchase cost" value={pig.purchaseCost ? formatRWF(pig.purchaseCost) : "—"} />
+                  <InfoRow label="Source" value={pig.source || "â€”"} />
+                  <InfoRow label="Purchase cost" value={pig.purchaseCost ? formatRWF(pig.purchaseCost) : "â€”"} />
                   <InfoRow label="Registered on" value={formatDate(pig.createdAt)} />
                 </CardContent>
               </Card>
@@ -288,7 +288,7 @@ function PigProfileContent() {
             <Card>
               <CardHeader>
                 <CardTitle>Status History</CardTitle>
-                <CardDescription>BR-011 — history retained separately from current status</CardDescription>
+                <CardDescription>BR-011 â€” history retained separately from current status</CardDescription>
               </CardHeader>
               <CardContent>
                 {pig.statusHistory.length === 0 ? (
@@ -299,10 +299,10 @@ function PigProfileContent() {
                       <div key={h.id} className="flex items-start justify-between border-b pb-2 last:border-0 text-sm">
                         <div>
                           <p className="font-medium">
-                            {h.from} → {h.to}
+                            {h.from} â†’ {h.to}
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            {h.note || "No note"} · {h.recordedBy || "—"}
+                            {h.note || "No note"} Â· {h.recordedBy || "â€”"}
                           </p>
                         </div>
                         <span className="text-xs text-muted-foreground">{h.date}</span>
@@ -367,7 +367,7 @@ function PigProfileContent() {
                       {r.vetVisitCost > 0 && (
                         <InfoRow label="Vet visit cost" value={formatRWF(r.vetVisitCost)} />
                       )}
-                      <InfoRow label="Recorded by" value={r.recordedBy || "—"} />
+                      <InfoRow label="Recorded by" value={r.recordedBy || "â€”"} />
                     </CardContent>
                   </Card>
                 ))}
@@ -411,9 +411,9 @@ function PigProfileContent() {
                               <Badge variant="secondary">{p.status}</Badge>
                             </div>
                             <Separator />
-                            <InfoRow label="Breeding date" value={p.breedingDate || "—"} />
-                            <InfoRow label="Confirmation date" value={p.confirmationDate || "—"} />
-                            <InfoRow label="Expected farrowing" value={p.expectedFarrowingDate || "—"} />
+                            <InfoRow label="Breeding date" value={p.breedingDate || "â€”"} />
+                            <InfoRow label="Confirmation date" value={p.confirmationDate || "â€”"} />
+                            <InfoRow label="Expected farrowing" value={p.expectedFarrowingDate || "â€”"} />
                             {p.notes && <InfoRow label="Notes" value={p.notes} />}
                           </CardContent>
                         </Card>
@@ -471,8 +471,8 @@ function PigProfileContent() {
       <Dialog open={statusOpen} onOpenChange={setStatusOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Update status — {pig.tag}</DialogTitle>
-            <DialogDescription>FR-073 · FR-074 · BR-011 · BR-012</DialogDescription>
+            <DialogTitle>Update status â€” {pig.tag}</DialogTitle>
+            <DialogDescription>FR-073 Â· FR-074 Â· BR-011 Â· BR-012</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div className="space-y-2">
@@ -516,8 +516,8 @@ function PigProfileContent() {
       <Dialog open={healthOpen} onOpenChange={setHealthOpen}>
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>Add health record — {pig.tag}</DialogTitle>
-            <DialogDescription>FR-075 – FR-079</DialogDescription>
+            <DialogTitle>Add health record â€” {pig.tag}</DialogTitle>
+            <DialogDescription>FR-075 â€“ FR-079</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div className="grid grid-cols-2 gap-2">
@@ -606,8 +606,8 @@ function PigProfileContent() {
       <Dialog open={pregOpen} onOpenChange={setPregOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Record breeding / pregnancy — {pig.tag}</DialogTitle>
-            <DialogDescription>FR-080 – FR-083</DialogDescription>
+            <DialogTitle>Record breeding / pregnancy â€” {pig.tag}</DialogTitle>
+            <DialogDescription>FR-080 â€“ FR-083</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div className="grid grid-cols-2 gap-2">
@@ -656,8 +656,8 @@ function PigProfileContent() {
       <Dialog open={farOpen} onOpenChange={setFarOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Record farrowing — {pig.tag}</DialogTitle>
-            <DialogDescription>FR-084 – FR-086</DialogDescription>
+            <DialogTitle>Record farrowing â€” {pig.tag}</DialogTitle>
+            <DialogDescription>FR-084 â€“ FR-086</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div className="space-y-2">
