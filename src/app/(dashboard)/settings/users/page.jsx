@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { Users, Plus } from "lucide-react"
@@ -70,7 +70,7 @@ function UsersContent() {
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       <Topbar title="Users" subtitle="Manage owner and employee accounts (FR-004)" />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="flex justify-end">
           <Button onClick={() => setOpen(true)}>
             <Plus className="mr-1.5 h-4 w-4" /> Add User
@@ -82,7 +82,7 @@ function UsersContent() {
             <CardTitle className="flex items-center gap-2">
               <Users className="h-4 w-4" /> User Accounts
             </CardTitle>
-            <CardDescription>FR-002 · FR-004 · FR-005</CardDescription>
+            <CardDescription>FR-002 Â· FR-004 Â· FR-005</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
