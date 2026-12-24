@@ -1,4 +1,4 @@
-// src/app/(dashboard)/farm/pig-groups/page.jsx
+﻿// src/app/(dashboard)/farm/pig-groups/page.jsx
 "use client"
 
 import { useState } from "react"
@@ -50,7 +50,7 @@ function PigGroupsContent() {
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       <Topbar title="Pig Groups" subtitle="Cohorts and pen population" />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="flex justify-end">
           <Button onClick={() => setOpen(true)}>
             <Plus className="mr-1.5 h-4 w-4" /> New Pig Group
@@ -97,7 +97,7 @@ function PigGroupsContent() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>New Pig Group</DialogTitle>
-            <DialogDescription>FR-063 · FR-064</DialogDescription>
+            <DialogDescription>FR-063 Â· FR-064</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div className="space-y-2">
