@@ -1,4 +1,4 @@
-// src/app/(dashboard)/finance/pnl/page.jsx
+﻿// src/app/(dashboard)/finance/pnl/page.jsx
 "use client"
 
 import { useState } from "react"
@@ -67,12 +67,12 @@ function PnLContent() {
     <div className="flex flex-1 flex-col overflow-hidden">
       <Topbar
         title="Profit & Loss"
-        subtitle="Estimated operating profit — external revenue minus costs"
+        subtitle="Estimated operating profit â€” external revenue minus costs"
       />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Info className="h-4 w-4" /> SRS §7.1 – §7.3
+            <Info className="h-4 w-4" /> SRS Â§7.1 â€“ Â§7.3
           </div>
           <DateRangeFilter
             from={from}
@@ -109,7 +109,7 @@ function PnLContent() {
         <Card>
           <CardHeader>
             <CardTitle>Profit & Loss Statement</CardTitle>
-            <CardDescription>FR-111 – FR-113 · FR-117</CardDescription>
+            <CardDescription>FR-111 â€“ FR-113 Â· FR-117</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-1 text-sm">
@@ -164,7 +164,7 @@ function PnLContent() {
             </div>
 
             <div className="rounded-lg bg-muted/50 p-3 text-xs text-muted-foreground mt-4">
-              <strong>Valuation note (SRS §7):</strong> Farm-produced eggs and livestock use an estimated cost basis (cost per tray, feed and health costs). Production cost is distinct from sales revenue and internal transfers; detailed accounting treatment can be configured in Settings (P5).
+              <strong>Valuation note (SRS Â§7):</strong> Farm-produced eggs and livestock use an estimated cost basis (cost per tray, feed and health costs). Production cost is distinct from sales revenue and internal transfers; detailed accounting treatment can be configured in Settings (P5).
             </div>
           </CardContent>
         </Card>
@@ -172,7 +172,7 @@ function PnLContent() {
         <Card>
           <CardHeader>
             <CardTitle>Consolidated Expenses by Category</CardTitle>
-            <CardDescription>FR-106 · FR-107 · BR-014 · BR-015</CardDescription>
+            <CardDescription>FR-106 Â· FR-107 Â· BR-014 Â· BR-015</CardDescription>
           </CardHeader>
           <CardContent>
             {categoryRows.length === 0 ? (
