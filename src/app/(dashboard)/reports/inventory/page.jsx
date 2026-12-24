@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { Download, AlertTriangle } from "lucide-react"
 import { Topbar } from "@/components/layout/topbar"
@@ -46,7 +46,7 @@ function InventoryReportContent() {
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       <Topbar title="Inventory Report" subtitle="Stock valuation, low-stock, and movement history" />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="flex justify-end">
           <Button variant="outline" size="sm" onClick={handleExport}>
             <Download className="mr-1.5 h-3.5 w-3.5" /> Export CSV
@@ -75,7 +75,7 @@ function InventoryReportContent() {
         <Card>
           <CardHeader>
             <CardTitle>Stock Valuation</CardTitle>
-            <CardDescription>FR-013 · FR-018 · FR-019</CardDescription>
+            <CardDescription>FR-013 Â· FR-018 Â· FR-019</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
@@ -126,7 +126,7 @@ function InventoryReportContent() {
                 <div key={m.id} className="flex justify-between py-2.5 text-sm">
                   <div>
                     <p className="font-medium">{m.productName}</p>
-                    <p className="text-xs text-muted-foreground">{m.reason} · {m.recordedBy}</p>
+                    <p className="text-xs text-muted-foreground">{m.reason} Â· {m.recordedBy}</p>
                   </div>
                   <span className={m.quantity >= 0 ? "text-emerald-600 font-semibold" : "text-destructive font-semibold"}>
                     {m.quantity >= 0 ? "+" : ""}{m.quantity}
