@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { Truck, Plus, Search, Package } from "lucide-react"
@@ -69,7 +69,7 @@ function PurchasesContent() {
         title="Boutique Purchases"
         subtitle="Record supplier purchases and update inventory"
       />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="grid gap-4 sm:grid-cols-4">
           <Card className="p-5">
             <p className="text-sm text-muted-foreground">Purchases</p>
@@ -128,7 +128,7 @@ function PurchasesContent() {
               <Truck className="h-4 w-4" /> Purchase History
             </CardTitle>
             <CardDescription>
-              FR-041 – FR-045 · receiving a purchase increases product stock automatically
+              FR-041 â€“ FR-045 Â· receiving a purchase increases product stock automatically
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -159,7 +159,7 @@ function PurchasesContent() {
                         {p.items.map((i, idx) => (
                           <p key={idx} className="text-muted-foreground">
                             <Package className="inline h-3 w-3 mr-1" />
-                            {i.quantity} × {i.name}
+                            {i.quantity} Ã— {i.name}
                           </p>
                         ))}
                       </div>
@@ -207,7 +207,7 @@ function PurchasesContent() {
           <SheetHeader>
             <SheetTitle>Record New Purchase</SheetTitle>
             <SheetDescription>
-              FR-041 – FR-044 · stock increases on save; unpaid balance becomes supplier payable
+              FR-041 â€“ FR-044 Â· stock increases on save; unpaid balance becomes supplier payable
             </SheetDescription>
           </SheetHeader>
           <div className="mt-6">
