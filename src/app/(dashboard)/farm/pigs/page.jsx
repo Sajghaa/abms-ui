@@ -1,4 +1,4 @@
-// src/app/(dashboard)/farm/pigs/page.jsx
+﻿// src/app/(dashboard)/farm/pigs/page.jsx
 "use client"
 
 import { useState } from "react"
@@ -96,7 +96,7 @@ function IndividualPigsContent() {
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       <Topbar title="Individual Pigs" subtitle="Profiles, status, and group assignment" />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="relative w-full sm:w-80">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -117,7 +117,7 @@ function IndividualPigsContent() {
             <CardTitle className="flex items-center gap-2">
               <PiggyBank className="h-4 w-4" /> Pig Registry
             </CardTitle>
-            <CardDescription>FR-068 – FR-074</CardDescription>
+            <CardDescription>FR-068 â€“ FR-074</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
@@ -138,11 +138,11 @@ function IndividualPigsContent() {
                   return (
                     <TableRow key={p.id}>
                       <TableCell className="font-medium">{p.tag}</TableCell>
-                      <TableCell>{p.name || "—"}</TableCell>
+                      <TableCell>{p.name || "â€”"}</TableCell>
                       <TableCell className="text-muted-foreground text-xs">
-                        {group ? `${group.reference} · ${group.name}` : "Unassigned"}
+                        {group ? `${group.reference} Â· ${group.name}` : "Unassigned"}
                       </TableCell>
-                      <TableCell className="text-muted-foreground text-xs">{p.breed || "—"}</TableCell>
+                      <TableCell className="text-muted-foreground text-xs">{p.breed || "â€”"}</TableCell>
                       <TableCell className="text-muted-foreground text-xs">{p.sex}</TableCell>
                       <TableCell>
                         <Badge variant="secondary" className={STATUS_STYLES[p.status] || ""}>
@@ -174,7 +174,7 @@ function IndividualPigsContent() {
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
             <DialogTitle>Register Individual Pig</DialogTitle>
-            <DialogDescription>FR-068 – FR-072</DialogDescription>
+            <DialogDescription>FR-068 â€“ FR-072</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div className="grid grid-cols-2 gap-2">
@@ -205,7 +205,7 @@ function IndividualPigsContent() {
                   <SelectContent>
                     {pigGroups.map((g) => (
                       <SelectItem key={g.id} value={g.id}>
-                        {g.reference} · {g.name}
+                        {g.reference} Â· {g.name}
                       </SelectItem>
                     ))}
                   </SelectContent>
