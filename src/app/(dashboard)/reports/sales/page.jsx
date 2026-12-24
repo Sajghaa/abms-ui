@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { Download } from "lucide-react"
@@ -73,7 +73,7 @@ function SalesReportContent() {
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       <Topbar title="Sales Report" subtitle="Boutique and farm sales by period" />
-      <main className="flex-1 overflow-y-auto p-6 space-y-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <DateRangeFilter
             from={from}
@@ -138,7 +138,7 @@ function SalesReportContent() {
         <Card>
           <CardHeader>
             <CardTitle>Boutique Sales Detail</CardTitle>
-            <CardDescription>FR-030 · FR-031 · FR-118</CardDescription>
+            <CardDescription>FR-030 Â· FR-031 Â· FR-118</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
@@ -160,7 +160,7 @@ function SalesReportContent() {
                     <TableCell>{s.customerName}</TableCell>
                     <TableCell className="text-right font-semibold">{formatRWF(s.total)}</TableCell>
                     <TableCell className="text-right text-muted-foreground">
-                      {s.credit > 0 ? formatRWF(s.credit) : "—"}
+                      {s.credit > 0 ? formatRWF(s.credit) : "â€”"}
                     </TableCell>
                     <TableCell className="text-xs text-muted-foreground">{s.recordedBy}</TableCell>
                   </TableRow>
